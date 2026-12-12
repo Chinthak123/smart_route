@@ -1,0 +1,101 @@
+question,answer
+What is the capital of Kerala?,Thiruvananthapuram
+What is 15 percent of 200?,30
+Kerala de thalasthanam eth aanu?,Thiruvananthapuram
+How many days are in a leap year?,366
+A bat and ball cost 110 rupees. The bat costs 100 more than the ball. What does the ball cost?,5 rupees
+How many times does the letter r appear in the word strawberry?,3
+What is the sum of all prime numbers below 30?,129
+If 3 machines make 3 parts in 3 minutes how long do 100 machines take to make 100 parts?,3 minutes
+What is the capital of Japan?,Tokyo
+What is the chemical symbol for gold?,Au
+How many continents are there on Earth?,7
+What is 12 multiplied by 12?,144
+Which planet is closest to the Sun?,Mercury
+What is the boiling point of water at sea level in degrees Celsius?,100
+How many sides does a hexagon have?,6
+What is the square root of 196?,14
+Which gas do plants absorb from the atmosphere for photosynthesis?,Carbon dioxide
+What is 25 percent of 80?,20
+In what year did India gain independence?,1947
+What is the largest ocean on Earth?,Pacific Ocean
+How many minutes are in 3 hours?,180
+What is the currency of the United Kingdom?,Pound sterling
+Which organ pumps blood through the human body?,Heart
+What is 9 cubed?,729
+Who wrote Romeo and Juliet?,William Shakespeare
+How many degrees are in a right angle?,90
+What is the freezing point of water in degrees Fahrenheit?,32
+Which element has atomic number 1?,Hydrogen
+What is half of 350?,175
+How many hours are in 2 days?,48
+India de rashtriya pakshi eth aanu?,Peacock
+Oru aazhchayil ethra divasangal und?,7
+Keralathile ettavum neelam koodiya nadi eth aanu?,Periyar
+Bhoomiyude ettavum adutha nakshathram eth aanu?,Sun
+Oru manikkooril ethra second und?,3600
+India de rashtriya mrigam eth aanu?,Tiger
+Keralathinte samsthana pakshi eth aanu?,Great hornbill
+500-nte 12 shathamanam ethra aanu?,60
+Oru kadayil 3 apple-inu 45 roopa aanenkil 7 apple-inu ethra roopa aakum?,105
+2024 leap year aanenkil 2100 leap year aano? Reply Yes or No.,No
+Oru triangle-inte moonu konukalude aake thuka ethra degree aanu?,180
+Vellathinte chemical formula enthanu?,H2O
+100-um 250-um thammilulla vyathyasam ethra?,150
+Keralathil ethra jillakal und?,14
+Oru train 60 km per hour vegathil poyal 2.5 manikkooril ethra km dooram pokum?,150
+January masathil ethra divasangal und?,31
+Oru chathurathinte oru vasham 9 cm aanenkil athinte chuttalavu ethra cm aanu?,36
+"Oru class-il 40 kuttikal und, athil 15 per aanukuttikal aanenkil ethra shathamanam penkuttikal aanu?",62.5
+Malayalathile thiruvananthapuram enna vaakkil a enna aksharam ethra thavana varunnu?,4
+3 machinu 3 minute-il 3 toy undakkan kazhiyumengil 1 machine-inu 1 toy undakkan ethra minute vendi varum?,3
+How many times does the letter s appear in the word Mississippi?,4
+How many times does the letter e appear in the word heterogeneous?,4
+How many times does the letter l appear in the word parallelopiped?,3
+How many times does the letter a appear in the phrase banana bandana?,6
+How many times does the letter n appear in the word antidisestablishmentarianism?,3
+"How many vowels (a, e, i, o, u) are in the word education?",5
+Reverse the letters of the word algorithm with no spaces.,mhtirogla
+What is the 4th letter from the end of the word encyclopedia?,e
+"If you shift every letter of CAT forward by 3 positions in the English alphabet, what 3-letter word do you get?",FDW
+How many letters are in the word supercalifragilisticexpialidocious?,34
+Count the total number of digits in the number 102030405060708090.,18
+How many times does the digit 7 appear when writing all integers from 1 to 100?,20
+"In the sentence The quick brown fox jumps over the lazy dog, how many words have exactly 3 letters?",4
+How many times does the letter r appear in the word extraterrestrial?,4
+Which letter appears most frequently in the word assessment?,s
+What is 347 multiplied by 289?,100283
+What is 846 multiplied by 739?,625194
+What is the remainder when 7 to the power of 5 is divided by 13?,11
+What is 17 times 23 plus 19 times 14?,657
+How many trailing zeros are at the end of 100 factorial?,24
+How many two-digit positive integers have digits that sum to 10?,9
+What is the smallest positive integer divisible by every integer from 1 to 10?,2520
+What is the sum of all prime numbers between 30 and 60?,311
+How many positive divisors does the number 360 have?,24
+What is the 12th Fibonacci number if F(1)=1 and F(2)=1?,144
+What is the greatest common divisor of 462 and 1071?,21
+What is the sum of the digits of 2 to the power of 15?,26
+How many ways can 5 distinct books be arranged on a shelf?,120
+"If a clock shows 3:15, what is the acute angle in degrees between the hour and minute hands?",7.5
+How many integers from 1 to 1000 inclusive are divisible by neither 3 nor 5?,533
+What is the units digit of 3 raised to the power of 2025?,3
+A fair six-sided die is rolled twice. What is the probability as a simplified fraction that the sum is 9?,1/9
+What is the 10th prime number?,29
+What is the sum of the first 50 positive odd integers?,2500
+What is the remainder when 2 to the power of 100 is divided by 7?,2
+A bat and a ball together cost 150 rupees. The bat costs 120 rupees more than the ball. How much does the ball cost?,15 rupees
+It takes 5 machines 5 minutes to make 5 widgets. How long would it take 100 machines to make 200 widgets?,10 minutes
+A snail climbs 3 meters up a 10-meter wall each day and slips down 2 meters each night. On which day does it reach the top?,8
+"If January 1, 2023 was a Sunday, what day of the week was March 1, 2023?",Wednesday
+"In a race, if you overtake the person in second place, what place are you in?",Second place
+"A lily pad doubles in size every day. If it takes 48 days to cover the entire lake, on which day does it cover half the lake?",47
+"Mary's father has five daughters: Nana, Nene, Nini, Nono, and what is the fifth daughter's name?",Mary
+"In Python, what does len(set([1, 2, 2, 3, 3, 3])) return?",3
+"In Python, what is printed by: x = [1, 2]; y = x; y.append(3); print(len(x))",3
+"In Python, what does bool('False') evaluate to?",True
+What is the binary representation of decimal 45?,101101
+"In hexadecimal, what is the decimal value of 2F?",47
+"In Python, what is the value of -7 // 3?",-3
+"If all Bloops are Razzies and all Razzies are Lazzies, are all Lazzies definitely Bloops? Reply Yes or No.",No
+"Two fathers and two sons go fishing and each catches one fish, yet only three fish are caught. What is the relationship between the three people?","Grandfather, father, and son"
