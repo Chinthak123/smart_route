@@ -1,6 +1,6 @@
 # SmartRoute Execution State (`exec.md`)
 
-**Last updated:** 2026-12-13 02:21 (+05:30)  
+**Last updated:** 2026-12-13 19:10 (+05:30)  
 **Workspace:** `D:\smartroute` (OS: Windows, PowerShell, Python 3.13.2)  
 **Source plan:** `D:\smartroute\plan.md`
 
@@ -25,9 +25,8 @@
 
 ## Where We Stopped
 
-- **Completed:** Steps **0, 1, 2, 3, 4, 5**.
-- **Current Step:** **Step 6: The API** — **Phase 1 (Logic first) was already explained**, and we ended asking **"Ready for the code?"**.
-- **Next action tomorrow:** Confirm the user is ready (or if they say `"ready"` / `"yes"`), proceed directly to **Step 6 — Phase 2 (Code)**: create `D:\smartroute\backend\api.py`, explain it block by block, and guide the user through checking `uvicorn api:app --reload` at `http://localhost:8000/docs`.
+- **Completed:** Steps **0, 1, 2, 3, 4, 5, 6, 7, 8, 9**.
+- **Current Step:** **Step 10: Show the savings** — Phase 1 (Logic first).
 
 ---
 
@@ -75,6 +74,28 @@
 - **Check:** User verified schema in PowerShell via `python -c "import db; print(db.run('PRAGMA table_info(logs)'))"` (all 7 columns confirmed in `backend/logs.db`).
 - **Quiz:** Explained (`?` placeholders block SQL injection and safely handle quotes/apostrophes).
 
+### Step 6: The API — DONE
+- Created `backend/api.py` (`ALLOWED`, `router.joblib` loading with length fallback, CORS for `http://localhost:5173`, Pydantic models `Model`/`Chat`/`Feedback`, `POST /chat`, `GET /history`, `POST /feedback`).
+- **Check:** User started `uvicorn api:app --reload` in `backend\venv` and tested `POST /chat` with `"what is 2+2"` via Swagger UI (`http://localhost:8000/docs`) -> `200 OK`, `id: 1`, `model: "openai/gpt-oss-120b"`, `confidence: 0.49103453755378723`, `rule: "trained router"`.
+- **Quiz:** Explained (`call()` blocks empty keys for non-Groq URLs so the server's `GROQ_API_KEY` is never sent to a different API provider).
+
+### Step 7: The page layout — DONE
+- Scaffolded Vite + React app in `D:\smartroute\web` and ran `npm install`.
+- Replaced `web/src/index.css` (8-column grid, Instrument Sans, flat monochrome design rules) and `web/src/App.jsx`, and deleted unused `web/src/App.css`.
+- **Check:** User ran `npm run dev` and verified the layout at `http://localhost:5173`.
+- **Quiz:** Explained (`@media (max-width: 760px)` sets `grid-column: 1 / -1` so labels and content stack full-width on narrow mobile screens instead of squishing side by side).
+
+### Step 8: Ask a question — DONE
+- Created `web/src/Ask.jsx` (`question`, `level`, `result`, `status`, `busy`, `Ctrl+K` shortcut, `POST /chat`, `POST /feedback`, two model tiles) and wired `<Ask />` into `web/src/App.jsx`.
+- User-requested polish in `Ask.jsx`: added `Enter`-to-send (`Shift+Enter` for newline) on `<textarea>` and `gap: 16` flex spacing between `Good answer` and `Bad answer`.
+- **Check:** User tested asking questions in browser (`http://localhost:5173`) and confirmed it worked.
+- **Quiz:** Explained (`?.` optional chaining avoids crashing when `result` is `null` before a question is answered or while a request is in flight).
+
+### Step 9: Bring your own models — DONE
+- Created `web/src/Settings.jsx` (URL, masked API key, and model name inputs for both `small` and `big` models) and lifted `models` state up into `web/src/App.jsx`.
+- User-requested layout polish: placed `<Settings>` above `<Ask>` in `App.jsx` for easy access at the top, and explained Strictness (`level`) threshold vs. router confidence `p`.
+- **Quiz:** Explained (lifting `models` up to parent `App` lets sibling `Settings` edit it and sibling `Ask` read it).
+
 ---
 
 ## Current Files in `D:\smartroute`
@@ -93,14 +114,12 @@
 - `D:\smartroute\backend\router.joblib`
 - `D:\smartroute\backend\db.py`
 - `D:\smartroute\backend\logs.db`
+- `D:\smartroute\backend\api.py`
+- `D:\smartroute\web\` (Vite + React app: `index.css`, `App.jsx`, `Ask.jsx`, `Settings.jsx`)
 
 ---
 
 ## Remaining Steps
 
-- **Step 6: The API** (`backend/api.py`) — *Resume here at Phase 2 (Code)*
-- **Step 7: The page layout** (`web/` Vite + React, `index.css`, `App.jsx`; follow Design rules in `plan.md`)
-- **Step 8: Ask a question** (`web/src/Ask.jsx` + wire into `App.jsx`)
-- **Step 9: Bring your own models** (`web/src/Settings.jsx` + wire into `App.jsx`)
-- **Step 10: Show the savings** (`web/src/History.jsx` + wire into `App.jsx`)
+- **Step 10: Show the savings** (`web/src/History.jsx` + wire into `App.jsx`) — *In progress*
 - **Finish:** Interview practice questions from `plan.md` + save full **`build.md`**

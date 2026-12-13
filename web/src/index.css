@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap");
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #202020; --muted: #6b6b6b;
+  --tile: #f2f2f2; --rule: #d4d4d4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink);
+       font: 400 15px/1.5 "Instrument Sans", sans-serif; }
+
+.page { max-width: 1100px; margin: 0 auto; padding: 32px 40px 120px; }
+.grid { display: grid; grid-template-columns: repeat(8, 1fr); column-gap: 20px; row-gap: 16px; }
+section { margin-top: 88px; }
+
+.label { grid-column: 1 / 3; font-weight: 400; font-size: 15px; }
+.body  { grid-column: 3 / 7; }
+.wide  { grid-column: 3 / 9; }
+
+h1 { grid-column: 1 / 6; margin-top: 56px; font-weight: 400;
+     font-size: clamp(32px, 4.4vw, 50px); line-height: 1.04; letter-spacing: -0.025em; }
+p + p { margin-top: 14px; }
+
+a, .link { color: inherit; background: none; border: 0; font: inherit; cursor: pointer;
+           text-decoration: underline; text-underline-offset: 4px; }
+.link:disabled { color: var(--muted); cursor: wait; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+input, textarea { width: 100%; border: 0; border-bottom: 1px solid var(--rule);
+                  background: none; font: inherit; color: inherit; padding: 8px 0; }
+input[type="range"] { accent-color: var(--ink); border: 0; }
+textarea { resize: vertical; min-height: 72px; font-size: 20px; }
+fieldset { border: 0; grid-column: span 3; }
+
+/* the two model tiles: the chosen one turns black */
+.tiles { display: flex; gap: 20px; margin: 28px 0; }
+.tile { width: 140px; }
+.square { aspect-ratio: 1; background: var(--tile); display: grid; place-items: center; }
+.dot { border-radius: 50%; background: var(--ink); }
+.tile.chosen .square { background: var(--ink); }
+.tile.chosen .dot { background: var(--paper); }
+.tile span { display: block; margin-top: 8px; font-size: 13px; }
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+td { border-top: 1px solid var(--rule); padding: 10px 12px 10px 0;
+     overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .page { padding: 24px 20px 80px; }
+  .grid > *, h1, .label, .body, .wide, fieldset { grid-column: 1 / -1; }
+}
