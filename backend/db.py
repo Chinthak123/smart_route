@@ -1,6 +1,8 @@
+import os
 import sqlite3
 
-DB = "logs.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB = os.getenv("DB_PATH") or ("/tmp/logs.db" if os.getenv("VERCEL") else os.path.join(BASE_DIR, "logs.db"))
 
 
 def run(sql, args=()):

@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv()                                   # read .env
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))  # read .env
 
 GROQ_URL = "https://api.groq.com/openai/v1"     # Groq accepts OpenAI-style calls
 SMALL = "openai/gpt-oss-20b"                    # cheap model

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import Ask from "./Ask.jsx";
+import Ask, { API } from "./Ask.jsx";
+import History from "./History.jsx";
 import Settings from "./Settings.jsx";
 
 const url = "https://api.groq.com/openai/v1";
@@ -9,6 +10,7 @@ export default function App() {
     small: { url, key: "", name: "openai/gpt-oss-20b" },
     big: { url, key: "", name: "openai/gpt-oss-120b" },
   });
+  const [version, setVersion] = useState(0);
 
   return (
     <main className="page">
@@ -19,7 +21,7 @@ export default function App() {
           <path d="M2 11h7l8-7M9 11l8 7" fill="none" stroke="#202020" strokeWidth="3" />
         </svg>
         <nav style={{ gridColumn: "5 / 7" }}>
-          <a href="http://localhost:8000/docs">API docs</a><br />
+          <a href={`${API}/docs`}>API docs</a><br />
           <a href="https://github.com">GitHub</a>
         </nav>
         <h1>Easy questions shouldn’t pay big model prices</h1>
@@ -33,7 +35,8 @@ export default function App() {
       </section>
 
       <Settings models={models} setModels={setModels} />
-      <Ask models={models} onAnswered={() => {}} />
+      <Ask models={models} onAnswered={() => setVersion((v) => v + 1)} />
+      <History version={version} />
     </main>
   );
 }

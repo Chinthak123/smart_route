@@ -8,14 +8,20 @@ from models import ask, cost_of, GROQ_URL, SMALL, BIG
 
 # Only these addresses may be called, so nobody can misuse the server
 ALLOWED = {GROQ_URL, "https://api.openai.com/v1"}
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROUTER_PATH = os.path.join(BASE_DIR, "router.joblib")
+ALLOW_SERVER_KEY = os.getenv("ALLOW_SERVER_KEY", "true").lower() == "true"
 
 router = None
-if os.path.exists("router.joblib"):
+if os.path.exists(ROUTER_PATH):
     from features import embed
-    router = joblib.load("router.joblib")
+    router = joblib.load(ROUTER_PATH)
 
 app = FastAPI()
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
+origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
+if os.getenv("VERCEL_URL"):
+    origins.append(f"https://{os.getenv('VERCEL_URL')}")
+app.add_middleware(CORSMiddleware, allow_origins=origins,
                    allow_methods=["*"], allow_headers=["*"])
 
 
@@ -44,8 +50,8 @@ def chance_small_is_enough(question):
 
 
 def call(model, question):
-    # An empty key uses the server's Groq key, and only for Groq
-    if not model.key and model.url != GROQ_URL:
+    # An empty key uses the server's Groq key, only when allowed and only for Groq
+    if not model.key and (model.url != GROQ_URL or not ALLOW_SERVER_KEY):
         raise ValueError("A key is needed for this address")
     return ask(question, model.name, model.key or None, model.url)
 
