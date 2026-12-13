@@ -16,7 +16,7 @@ SmartRoute sends easy questions to a small, cheap AI model and hard ones to a bi
 cd backend
 python -m venv venv
 # Windows: venv\Scripts\activate   Mac/Linux: source venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-ml.txt
 uvicorn api:app --reload
 ```
 

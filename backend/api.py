@@ -1,6 +1,6 @@
 import os
 import joblib
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from db import run
@@ -17,12 +17,14 @@ if os.path.exists(ROUTER_PATH):
     from features import embed
     router = joblib.load(ROUTER_PATH)
 
-app = FastAPI()
+app = FastAPI(docs_url="/api/docs", openapi_url="/api/openapi.json")
 origins = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
 if os.getenv("VERCEL_URL"):
     origins.append(f"https://{os.getenv('VERCEL_URL')}")
 app.add_middleware(CORSMiddleware, allow_origins=origins,
                    allow_methods=["*"], allow_headers=["*"])
+
+routes = APIRouter(prefix="/api")
 
 
 class Model(BaseModel):
@@ -56,7 +58,7 @@ def call(model, question):
     return ask(question, model.name, model.key or None, model.url)
 
 
-@app.post("/chat")
+@routes.post("/chat")
 def chat(c: Chat):
     if c.small.url not in ALLOWED or c.big.url not in ALLOWED:
         raise HTTPException(400, "That API address is not allowed.")
@@ -89,7 +91,7 @@ def chat(c: Chat):
             "rule": "trained router" if router else "length rule"}
 
 
-@app.get("/history")
+@routes.get("/history")
 def history():
     rows, _ = run("SELECT id, question, model, saved FROM logs ORDER BY id DESC LIMIT 8")
     total, _ = run("""SELECT COUNT(*) AS asked, COALESCE(SUM(used_small),0) AS small,
@@ -97,7 +99,10 @@ def history():
     return {"rows": rows, "total": total[0]}
 
 
-@app.post("/feedback")
+@routes.post("/feedback")
 def feedback(f: Feedback):
     run("UPDATE logs SET feedback = ? WHERE id = ?", (int(f.good), f.id))
     return {"ok": True}
+
+
+app.include_router(routes)

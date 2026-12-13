@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export const API = (
-  import.meta.env.VITE_API_URL ||
-  (import.meta.env.DEV ? "http://localhost:8000" : "/api")
-).replace(/\/$/, "");
+export const API = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
 
 export default function Ask({ models, onAnswered }) {
   const [question, setQuestion] = useState("");

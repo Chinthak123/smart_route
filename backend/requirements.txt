@@ -1,8 +1,4 @@
 fastapi
-uvicorn
 openai
 python-dotenv
-pandas
-scikit-learn
-sentence-transformers
 joblib
